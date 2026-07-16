@@ -1,0 +1,82 @@
+{
+  "theme": "light",
+  "archetype": "1 (Organic & Earthy)",
+  "concept": "Earthy B2B SaaS for the Ceramic Industry. Blending the tactile, grounded nature of ceramics (clay, terracotta, stone) with the precision of an enterprise dashboard. High-contrast data visualization combined with warm, organic base tones.",
+  "typography": {
+    "headings": "Cabinet Grotesk",
+    "body": "Figtree",
+    "fallback": "sans-serif",
+    "rules": "Use tight tracking (tracking-tight) for headings. No Inter for headings. Use leading-relaxed for body text. Uppercase + tiny + wide spacing for overlines/labels."
+  },
+  "colors": {
+    "background": "#F9F8F6",
+    "foreground": "#1C1917",
+    "primary": "#C85A32",
+    "primary_foreground": "#FFFFFF",
+    "secondary": "#E6E2D6",
+    "secondary_foreground": "#3E3A35",
+    "accent": "#8F9E8B",
+    "accent_foreground": "#1C1917",
+    "muted": "#F0EDE6",
+    "muted_foreground": "#78716C",
+    "border": "#E5E0D8",
+    "card": "#FFFFFF",
+    "card_foreground": "#1C1917",
+    "destructive": "#991B1B",
+    "success": "#2E7D32",
+    "warning": "#ED6C02",
+    "manufacturing_states": {
+      "raw_material": "#A8A29E",
+      "kiln_firing": "#C85A32",
+      "qa": "#EAB308",
+      "dispatched": "#2E7D32"
+    }
+  },
+  "spacing_and_layout": {
+    "marketing_grid": "Asymmetrical 'Tetris' grid. Wide gaps (gap-8 to gap-12). Generous padding (p-12 to p-24).",
+    "dashboard_grid": "Control room grid. Dense, gap-4 to gap-6. Every pixel utilized.",
+    "radius": "rounded-md or rounded-lg. Avoid heavy pill shapes to maintain a structured, industrial feel."
+  },
+  "surfaces": {
+    "marketing_hero": "Use the 3D abstract background with a light gradient overlay (bg-white/40) to let the texture bleed through.",
+    "dashboard_cards": "Flat background, 1px subtle border (#E5E0D8), no shadow by default. Hover adds slight lift (-translate-y-1) and shadow-sm.",
+    "glassmorphism": "Only for sticky headers or floating overlays: bg-white/80, backdrop-blur-xl, border-b border-[#E5E0D8]."
+  },
+  "components": {
+    "marketing": "Custom HTML/Tailwind, organic layouts, large typography. Include a marquee of ceramic finishes.",
+    "dashboard": "Shadcn UI deeply customized to earthy theme. Use a 4-level display hierarchy (plant-wide -> process -> component -> diagnostic).",
+    "logo_animation": "Implement a CSS/SVG-based 3D isometric rotating ceramic tile forming a 'C'. Must be fast-loading, using CSS transforms (rotateX, rotateY, translateZ, preserve-3d). NOT heavy WebGL. It should feel premium and tactile.",
+    "manufacturing_tracker": "Kanban or step-timeline. Must clearly separate active vs completed states using the manufacturing_states colors.",
+    "catalog_cards": "Must prominently display ceramic-specific properties (Tile Size, Finish, Batch Number, Shade/Tone Code, Grade)."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "hero_background",
+        "url": "https://static.prod-images.emergentagent.com/jobs/dd36f8a5-c5bd-449c-93cc-65a583cb3951/images/ebaed440aa6ad8572475cedfab50def67614f4b1717ec15fd78bf84696ea0183.png",
+        "description": "3D abstract geometric ceramic shapes, terracotta and warm sand colors. Use as hero background image."
+      },
+      {
+        "category": "texture_background",
+        "url": "https://static.prod-images.emergentagent.com/jobs/dd36f8a5-c5bd-449c-93cc-65a583cb3951/images/9f0ccd096e8045ed84fd6f1a8e4aba2fb4e25aca49e9d854401ad77fbf0b4c0d.png",
+        "description": "Textured ceramic tiles arranged in a grid. Use for feature section backgrounds or card textures."
+      },
+      {
+        "category": "ceranexus_logo_3d",
+        "url": "https://static.prod-images.emergentagent.com/jobs/dd36f8a5-c5bd-449c-93cc-65a583cb3951/images/6cf6ee67a90a772471cf347be6a99d5d2819a7e5ea6b18792b5a6986b61e0743.png",
+        "description": "3D Glossy logo mark for CeraNexus. Can be used as a high-fidelity fallback or marketing asset."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install 'Cabinet Grotesk' and 'Figtree' fonts and apply them in tailwind.config.js.",
+    "Build the 3D CSS animated logo ('CeraNexus') using pure CSS 3D transforms. It must represent ceramic tiles (isometric planes) flipping or assembling into the brand mark. Prioritize 60fps fast loading.",
+    "Implement multi-tenant context: vendor users should see their white-labeled theme (colors, logo) retrieved from settings. Fall back to CeraNexus theme if not set.",
+    "Create the PENDING_APPROVAL gating screen for newly registered vendors.",
+    "Build the Super Admin dashboard to approve/reject/freeze accounts.",
+    "For the Vendor Dashboard, build the Catalog module handling ceramic properties (Tile Size, Finish, Batch Number, Shade/Tone Code, Grade, Boxes/Pallets).",
+    "Build the Reverse Bidding RFQ system and Manufacturing Milestone Tracker (Raw Material -> Kiln Firing -> QA -> Dispatched).",
+    "Use Phosphor Icons (or lucide-react if strictly preferred) for industrial precision.",
+    "All interactive elements must include a data-testid attribute."
+  ]
+}

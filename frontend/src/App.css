@@ -1,0 +1,21 @@
+/* App.css — additional CeraNexus styles */
+.App { min-height: 100vh; }
+
+/* Responsive helpers */
+@media (max-width: 640px) {
+  /* Ensure dialogs never overflow the viewport on mobile */
+  [role="dialog"] .max-w-2xl,
+  [role="dialog"] .max-w-3xl,
+  [role="dialog"] .max-w-xl {
+    max-width: calc(100vw - 2rem);
+  }
+  /* Prevent tables from breaking layout — always allow horizontal scroll on their wrapper */
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Global horizontal-scroll suppression for the app container to avoid rogue overflow */
+html, body {
+  overflow-x: hidden;
+}
